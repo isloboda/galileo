@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="Controls for a lit desk model of the shuttlecraft Galileo.">
+<title>Galileo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M9 8h14l5 13H4z' fill='%23e9e7e3'/%3E%3Cpath d='M9.6 11h3.7v4H8.2zm4.6 0h3.6v4h-3.6zm4.5 0h3.7l1.4 4h-5.1z' fill='%23ffc56b'/%3E%3Cpath d='M4 21h24v2H4z' fill='%23c41f2d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="app.js"><link rel="modulepreload" href="link.js"><link rel="modulepreload" href="effects.js"><link rel="modulepreload" href="view.js"><link rel="modulepreload" href="hum.js">
+<link rel="preload" href="assets/ship.bin" as="fetch" crossorigin><link rel="preload" href="assets/light.webp" as="fetch" crossorigin>
+</head>
+<body data-phase="preview">
+<main>
+  <section class="stage" aria-label="The ship">
+    <canvas id="ship" tabindex="0" role="application" aria-label="3D ship. Drag or use the arrow keys to turn it, pinch or use plus and minus to zoom. Tap the front windows or the engine to adjust that light."></canvas>
+    <p class="plain" id="plain" hidden></p>
+    <svg id="mark" aria-hidden="true"><path/></svg>
+    <header>
+      <h1><svg viewBox="-12 -10 1160 700" role="img" aria-label="Galileo"><path d="M334 134L324 123L309 106L288 94L263 93L237 98L213 108L189 122L168 140L147 161L128 184L110 210L94 236L80 263L69 290L61 317L59 343L61 369L70 394L89 413L110 427L125 435L139 413L127 403L111 389L102 376L98 362L97 343L99 323L104 302L114 278L126 254L140 229L156 205L173 183L191 165L209 148L227 136L247 127L267 121L282 120L296 125L311 136L322 146ZM103 417L122 415L148 412L175 405L198 394L220 379L242 360L267 334L293 304L313 279L324 261L330 249L333 241L317 229L310 235L301 243L287 257L266 281L241 311L218 336L199 354L182 368L165 379L143 386L118 390L101 393ZM379 90L370 97L357 108L344 126L334 150L324 179L312 206L299 232L285 256L270 281L253 305L235 330L219 355L206 378L195 399L184 422L172 448L160 475L148 503L136 532L125 559L113 584L97 613L78 644L65 667L67 669L89 655L120 633L147 606L163 576L172 545L182 517L193 489L205 463L216 438L227 416L239 396L251 375L267 351L284 326L300 299L314 272L326 245L338 218L350 189L362 162L372 138L378 120L382 105L385 94ZM480 199L464 201L440 205L417 209L396 216L375 224L355 234L336 248L319 265L305 282L296 302L290 323L292 344L302 363L317 378L337 388L358 388L378 381L396 372L413 358L427 342L437 331L423 319L413 329L398 342L384 352L369 358L354 363L343 362L335 356L327 346L322 336L322 326L325 312L331 298L341 283L354 268L369 256L385 247L404 240L423 235L445 230L468 227L484 225ZM478 208L471 220L460 237L449 256L438 276L426 298L417 320L412 340L410 358L409 370L423 374L428 363L435 347L443 330L453 311L465 290L475 268L482 247L486 226L490 212ZM343 388L361 386L386 384L411 381L434 378L457 375L473 373L471 359L455 360L433 361L409 363L384 365L359 367L341 368ZM668 5L659 13L646 24L633 39L621 56L609 76L594 102L574 137L551 178L529 216L510 251L493 283L479 312L469 336L461 357L456 371L476 381L484 369L497 351L511 328L526 300L543 268L561 234L582 196L606 156L626 122L642 96L654 76L663 57L670 39L674 22L676 11ZM666 136L658 140L646 148L633 164L620 189L607 220L595 248L583 271L571 292L561 313L550 335L541 357L534 372L562 384L569 370L579 349L589 327L599 307L610 285L621 262L636 233L651 204L663 180L670 166L675 156L678 148ZM826 11L816 18L802 29L786 49L767 80L747 119L725 159L702 199L678 242L656 281L637 319L620 353L609 377L635 391L648 368L667 335L688 299L710 260L735 218L759 177L781 137L802 99L818 67L827 45L832 28L834 17ZM759 318L775 317L798 315L820 309L837 297L851 282L859 266L862 248L858 231L849 216L834 208L816 206L798 209L778 217L757 230L738 248L722 270L708 295L699 321L697 348L700 375L715 398L741 403L765 396L785 386L804 373L821 357L836 341L852 325L867 307L878 295L866 285L855 296L840 313L824 329L808 343L791 355L775 364L756 370L739 372L735 372L734 366L733 348L735 329L741 309L751 287L762 268L776 254L792 243L806 235L817 233L826 234L831 236L835 240L837 250L837 258L831 268L821 279L810 287L793 292L772 296L757 298ZM949 224L936 227L915 233L894 244L877 261L861 282L850 305L843 328L840 353L842 376L850 397L865 416L890 424L914 411L934 391L952 371L969 352L984 332L996 311L1002 289L1004 268L999 248L984 234L967 228L956 225L948 251L958 255L969 259L973 262L974 270L973 284L968 299L959 316L947 335L932 353L914 371L896 387L886 392L885 390L879 381L874 368L872 353L873 334L878 315L886 297L898 278L910 264L924 257L942 254L955 252ZM12 496L36 491L71 483L113 475L163 467L220 459L281 453L347 448L417 445L481 442L534 440L582 439L630 439L679 439L729 440L779 442L827 445L875 448L929 451L1000 453L1077 455L1132 456L1132 454L1078 446L1002 434L931 425L877 420L829 417L781 414L731 410L681 407L630 405L581 407L533 410L479 414L415 417L346 420L279 423L217 427L158 433L107 439L63 449L28 460L4 468Z"/></svg></h1>
+      <p id="where"><span class="lamp"></span><b></b><span id="whereMore"></span></p>
+      <button id="battery" class="battery" hidden><span class="cell"><i></i></span><span id="percent"></span></button>
+    </header>
+    <div id="tag" role="group" aria-label="Brightness" hidden>
+      <button data-step="-10" aria-label="Dimmer">−</button><span><b></b><output></output></span><button data-step="10" aria-label="Brighter">+</button>
+    </div>
+    <div class="views" role="group" aria-label="View"><button data-view="home">Front</button><button data-view="rear">Rear</button></div>
+    <p id="toast" role="status"></p>
+    <p id="announce" class="sr" role="status"></p>
+  </section>
+
+  <section class="console" aria-label="Controls">
+    <div id="dock">
+      <p id="dockText"></p>
+      <div class="dockRow"><button id="connect" class="ivory">Connect to the ship</button><button id="other" class="quiet" hidden>Search again</button><button id="toPreview" class="quiet" hidden>Preview</button><a id="bluefy" class="ivory" hidden href="https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055">Get Bluefy</a><button id="copy" class="quiet" hidden>Copy this address</button></div>
+    </div>
+
+    <fieldset id="controls">
+      <legend class="sr" id="legend">Preview controls</legend>
+      <div class="top">
+        <button id="power"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.5 6.8a8 8 0 1 0 11 0"/></svg><span>Turn on</span></button>
+        <div id="modes" role="radiogroup" aria-label="Engine mode">
+          <button role="radio" data-mode="0"><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M2 5h36"/></svg>Steady</button>
+          <button role="radio" data-mode="1"><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M2 3c6 0 6 10 12 10s6-10 12-10 6 10 12 10"/></svg>Breathing</button>
+          <button role="radio" data-mode="2"><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M2 5l3 2 3-4 4 5 3-3 3 2 3-4 4 6 3-5 3 3 3-3 4 2"/></svg>Impulse</button>
+          <button role="radio" data-mode="3"><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M2 13h36"/></svg>Night</button>
+        </div>
+      </div>
+      <div class="light" data-light="white">
+        <label for="white">Cabin</label><output for="white"></output>
+        <div class="track"><i class="fill"></i><input type="range" id="white" min="0" max="100" step="1"><i class="grip"></i></div>
+        <div class="meter" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="light" data-light="blue">
+        <label for="blue">Engine</label><output for="blue"></output>
+        <div class="track"><i class="fill"></i><input type="range" id="blue" min="0" max="100" step="1"><i class="grip"></i></div>
+        <div class="meter" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="bottom">
+        <button id="flare"><i></i><span>Distress flare</span></button>
+        <button id="more" aria-haspopup="dialog">More</button>
+      </div>
+      <p id="old" hidden>Some controls need newer firmware on the ship.</p>
+    </fieldset>
+    <footer>3D ship: <a href="https://sketchfab.com/3d-models/class-f-shuttle-e8b18666f2304de8b3e4a4e7dfe1bd2f">Class F Shuttle</a> by <a href="https://sketchfab.com/themighty808">themighty808</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modified</footer>
+  </section>
+</main>
+
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheetHead"><h2 id="sheetTitle">More</h2><button id="close" class="quiet">Done</button></div>
+  <div class="row" id="autoRow"><label for="autoOff">Turns off by itself after</label><select id="autoOff"></select></div>
+  <div class="row"><span id="humLabel">Engine sound on this device</span><button id="hum" role="switch" aria-checked="false" aria-labelledby="humLabel"><i></i></button></div>
+  <div class="row" id="powerRow"><span>Battery</span><span id="batteryMore"></span></div>
+  <div class="row" id="leftRow" hidden><span>Turns off in</span><span id="left"></span></div>
+  <div class="row" id="fwRow"><span>Ship firmware</span><span id="firmware"></span></div>
+  <h3>The button on the ship</h3>
+  <dl>
+    <div><dt>1 press</dt><dd>On or off</dd></div>
+    <div><dt>2 presses</dt><dd>Next brightness</dd></div>
+    <div><dt>3 presses</dt><dd>Distress flare</dd></div>
+    <div><dt>5 presses</dt><dd>Bluetooth on for 2 minutes</dd></div>
+    <div><dt>Hold</dt><dd>Next mode</dd></div>
+  </dl>
+  <p class="fine">Presses must be fast, and 2, 3 and 5 presses work while the ship is on. Turning the ship off with its button also closes Bluetooth.</p>
+  <button id="leave" class="quiet wide" hidden>Disconnect</button>
+  <p class="fine">A fan project, not connected with Paramount or Hallmark. The lettering, paint, windows and engine panel of the 3D ship were changed to match the 1992 ornament.</p>
+</dialog>
+<noscript>This page needs JavaScript.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
