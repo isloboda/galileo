@@ -73,6 +73,10 @@
   <div class="row" id="autoRow"><label for="autoOff">Turns off by itself after</label><select id="autoOff"></select></div>
   <div class="row"><span id="humLabel">Engine sound on this device</span><button id="hum" role="switch" aria-checked="false" aria-labelledby="humLabel"><i></i></button></div>
   <div class="row" id="powerRow"><span>Battery</span><span id="batteryMore"></span></div>
+  <div class="row" data-power hidden><span>Full in</span><span id="fullIn"></span></div>
+  <div class="row" data-power hidden><span>Using now</span><span id="using"></span></div>
+  <div class="row" data-power hidden><span>Light at this setting</span><span id="lasts"></span></div>
+  <p class="fine" id="powerNote" hidden>Estimates from the voltage, brightness and mode. The ship can’t measure its own current.</p>
   <div class="row" id="leftRow" hidden><span>Turns off in</span><span id="left"></span></div>
   <div class="row" id="fwRow"><span>Ship firmware</span><span id="firmware"></span></div>
   <h3>The button on the ship</h3>

@@ -1,6 +1,7 @@
 import { Preview, Glide, MODES, FLARE_S, flareBoost, clamp01 } from './effects.js';
 import { Link, PROTOCOL } from './link.js';
 import { Hum } from './hum.js';
+import { draw, idle, lightHours, chargeHours, about } from './power.js';
 
 const $ = id => document.getElementById(id), body = document.body;
 const settings = { power: 1, white: 100, blue: 80, mode: 0, autoOff: 240 };   // what the controls show
@@ -57,9 +58,18 @@ function show() {
     const state = [known ? `${b.percent} %` : 'Level unknown', b.mv ? `${(b.mv / 1000).toFixed(2)} V` : '', b.charging ? 'charging' : b.usb ? 'on USB' : b.low ? 'low, charge it soon' : ''].filter(Boolean).join(', ');
     $('batteryMore').textContent = state; $('battery').setAttribute('aria-label', `Battery: ${state}`);
   }
+  showPower(known ? b : null, on);
   if (info) $('firmware').textContent = `${info.major}.${info.minor}`;
   const until = phase === 'live' && left !== null && left !== 0xFFFF && on; $('leftRow').hidden = !until; if (until) $('left').textContent = hours(left);
   mark();
+}
+function showPower(b, on) {
+  const row = (id, text) => { $(id).closest('.row').hidden = !text; if (text) $(id).textContent = text; };
+  const set = settings.mode < 0 ? null : settings, mv = b?.mv || 3800, ma = b && set ? on ? draw(set, mv) : idle : 0;
+  row('using', b && set ? ma < 1 ? 'under 1 mA' : `about ${Math.round(ma)} mA` : '');
+  row('lasts', b && set ? about(lightHours(set, b)) : '');
+  row('fullIn', b && b.charging ? about(chargeHours(b, ma)) : '');
+  $('powerNote').hidden = !b;
 }
 const hours = m => m < 60 ? `${m} minute${m === 1 ? '' : 's'}` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} hour${m === 60 ? '' : 's'}`;
 function fillAutoOff() {
